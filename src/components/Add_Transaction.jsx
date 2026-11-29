@@ -1,16 +1,40 @@
-import { MdMargin } from "react-icons/md";
+import { useRef } from "react";
 const Add_Transaction = () => {
+  const initialref = useRef("");
+  const desref = useRef("");
+  const cateref = useRef("");
+  const datref = useRef("");
+  const handleonclick = () => {
+    // this is line of code is amount...
+    const amount = initialref.current.value;
+    console.log("the ammount is", amount);
+
+    // this is line of code is desctiption...
+    const desription = desref.current.value;
+    console.log(desription);
+
+    // this is the line of code is category
+    const categories = cateref.current.value;
+    console.log("this is the categories chosen by you ", categories);
+
+    // this is the line of code is date
+    const date = datref.current.value;
+    console.log("the date", date);
+  };
   return (
     <>
-      <htmlForm>
+      <form>
         <center>
-
-
           <div className="row g-3 ">
             <h1 className="form-title">Add Transaction</h1>
             <div className="first-container">
               <div className="">
-                <label htmlFor="type" className="htmlForm-label size1 form-label ">Type</label>
+                <label
+                  htmlFor="type"
+                  className="htmlForm-label size1 form-label "
+                >
+                  Type
+                </label>
                 <select className="dropdown-effect size1" id="type">
                   <option value="Expense">Expense</option>
                   <option value="Income"> Income</option>
@@ -18,8 +42,19 @@ const Add_Transaction = () => {
               </div>
 
               <div className="">
-                <label htmlFor="lastName" className="htmlForm-label size1 form-label">Amount</label>
-                <input type="text" className="htmlhtmlForm-control" id="lastName" placeholder="0.00₹" />
+                <label
+                  htmlFor="lastName"
+                  className="htmlForm-label size1 form-label"
+                >
+                  Amount
+                </label>
+                <input
+                  type="text"
+                  ref={initialref}
+                  className="htmlhtmlForm-control"
+                  id="lastName"
+                  placeholder="0.00₹"
+                />
                 <div className="invalid-feedback">
                   Valid last name is required.
                 </div>
@@ -27,17 +62,31 @@ const Add_Transaction = () => {
             </div>
 
             <div className="col-12">
-              <label htmlFor="email" className="htmlForm-label form-label size">Description <span>
-              </span></label>
-              <input type="text" className="htmlForm-control size" id="text" placeholder="Enter Description " />
-              <div className="invalid-feedback ">
-                Enter Description
-              </div>
+              <label htmlFor="email" className="htmlForm-label form-label size">
+                Description <span></span>
+              </label>
+              <input
+                type="text"
+                ref={desref}
+                className="htmlForm-control size"
+                id="text"
+                placeholder="Enter Description "
+              />
+              <div className="invalid-feedback ">Enter Description</div>
             </div>
 
             <div className="col-12">
-              <label htmlFor="address" className="htmlForm-label size  form-label">Category</label>
-              <select className="htmlForm-control size" id="address">
+              <label
+                htmlFor="address"
+                className="htmlForm-label size  form-label"
+              >
+                Category
+              </label>
+              <select
+                className="htmlForm-control size"
+                id="address"
+                ref={cateref}
+              >
                 <option value="Housing">Housing</option>
                 <option value="Food">Food</option>
                 <option value="Transportation">Transportation</option>
@@ -50,30 +99,37 @@ const Add_Transaction = () => {
             </div>
 
             <div className="col-12">
-              <label htmlFor="address2" className="htmlForm-label form-label size">Date <span>
-              </span></label>
-              <input type="date" className="htmlForm-control size" id="address2" placeholder="" />
+              <label
+                htmlFor="address2"
+                className="htmlForm-label form-label size"
+              >
+                Date <span></span>
+              </label>
+              <input
+                type="date"
+                ref={datref}
+                className="htmlForm-control size"
+                id="address2"
+                placeholder=""
+              />
             </div>
             <div className="both-button">
-
               <button type="button" className="btn btn-outline-secondary size1">
-                 Cancel
+                Cancel
               </button>
               <button
                 type="button"
                 className="btn btn-primary transection size1"
-                onClick={() => navigate("/transaction")}
+                onClick={() => handleonclick()}
               >
-                 Add Transaction
+                Add Transaction
               </button>
             </div>
-
-
           </div>
         </center>
-      </htmlForm>
+      </form>
     </>
-  )
+  );
 };
 
 export default Add_Transaction;

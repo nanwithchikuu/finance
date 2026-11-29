@@ -25,7 +25,7 @@ const FinanceStatus = () => {
         <div className="status">
           <div className="content">
             <div className="firstline">
-              <div className="name">Total Balance</div>
+              <div className="name">Total Income</div>
               <div className="symbol">
                 <IoIosTrendingUp />
               </div>
@@ -40,7 +40,7 @@ const FinanceStatus = () => {
         <div className="status">
           <div className="content">
             <div className="firstline">
-              <div className="name">Total Balance</div>
+              <div className="name">Total Expenses</div>
               <div className="symbol">
                <IoTrendingDownSharp color="red"/>
               </div>
@@ -55,7 +55,7 @@ const FinanceStatus = () => {
         <div className="status">
           <div className="content">
             <div className="firstline">
-              <div className="name">Total Balance</div>
+              <div className="name">Saving Goal</div>
               <div className="symbol">
               <MdOutlineSavings />
               </div>
