@@ -2,8 +2,7 @@ import { MdCurrencyRupee } from "react-icons/md";
 import { IoIosTrendingUp } from "react-icons/io";
 import { IoTrendingDownSharp } from "react-icons/io5";
 import { MdOutlineSavings } from "react-icons/md";
-
-const FinanceStatus = () => {
+const FinanceStatus = ({amount}) => {
   return (
     <>
       <div className="StatusContainer">
@@ -25,7 +24,7 @@ const FinanceStatus = () => {
         <div className="status">
           <div className="content">
             <div className="firstline">
-              <div className="name">Total Income</div>
+              <div className="name">`{amount}`</div>
               <div className="symbol">
                 <IoIosTrendingUp />
               </div>

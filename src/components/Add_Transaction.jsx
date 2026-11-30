@@ -1,4 +1,5 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
+import FinanceStatus from "./FinanceStatus";
 const Add_Transaction = () => {
   const initialref = useRef("");
   const desref = useRef("");
@@ -6,9 +7,8 @@ const Add_Transaction = () => {
   const datref = useRef("");
   const handleonclick = () => {
     // this is line of code is amount...
-    const amount = initialref.current.value;
     console.log("the ammount is", amount);
-
+    const [amount,setamount] = useState(initialref.current.value)
     // this is line of code is desctiption...
     const desription = desref.current.value;
     console.log(desription);
