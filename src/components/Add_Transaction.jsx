@@ -1,7 +1,9 @@
-import { useRef, useState } from "react";
-import FinanceStatus from "./FinanceStatus";
-import { MdDescription } from "react-icons/md";
+import { useContext, useRef, useState } from "react";
+import { FinanceContext } from "../context/financecontext";
+
 const Add_Transaction = () => {
+  const { amount, setAmount } = useContext(FinanceContext);
+
   const initialref = useRef("");
   const desref = useRef("");
   const cateref = useRef("");
@@ -14,8 +16,14 @@ const Add_Transaction = () => {
     const categories = cateref.current.value;
     const date = datref.current.value;
 
-    console.log(`${totalIncome} ${description} ${categories} ${date}`)
-  }
+    setAmount(Number(totalIncome));
+
+    initialref.current.value = "0.00₹";
+    desref.current.value = "Enter description";
+    cateref.current.value = "Select categories";
+   datref.current.value = "please select the date ";
+    console.log(`${totalIncome} ${description} ${categories} ${date}`);
+  };
   return (
     <>
       <form onSubmit={handleOnsubmit}>

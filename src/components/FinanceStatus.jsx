@@ -2,7 +2,11 @@ import { MdCurrencyRupee } from "react-icons/md";
 import { IoIosTrendingUp } from "react-icons/io";
 import { IoTrendingDownSharp } from "react-icons/io5";
 import { MdOutlineSavings } from "react-icons/md";
-const FinanceStatus = ({amount}) => {
+import { FinanceContext } from "../context/financecontext";
+import { useContext } from "react";
+const FinanceStatus = () => {
+
+  const {amount} = useContext(FinanceContext)
   return (
     <>
       <div className="StatusContainer">
@@ -16,7 +20,7 @@ const FinanceStatus = ({amount}) => {
             </div>
             <div className="income">
               <MdCurrencyRupee />
-              30000
+              {amount}
             </div>
             <div className="history">15000 from last month</div>
           </div>
@@ -24,7 +28,7 @@ const FinanceStatus = ({amount}) => {
         <div className="status">
           <div className="content">
             <div className="firstline">
-              <div className="name">`{amount}`</div>
+              <div className="name">Total Income</div>
               <div className="symbol">
                 <IoIosTrendingUp />
               </div>

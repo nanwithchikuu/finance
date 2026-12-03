@@ -5,7 +5,7 @@ const Transaction = () => {
     <>
       <div className="container-2 text-style">
         <p>Recent Transaction</p>
-        <div class="trans-container ">
+        <div className="trans-container ">
           <div className="right-side">
             <div className="discription">Description</div>
             <div className="data-and-food">
