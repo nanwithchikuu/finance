@@ -1,29 +1,24 @@
 import { useRef, useState } from "react";
 import FinanceStatus from "./FinanceStatus";
+import { MdDescription } from "react-icons/md";
 const Add_Transaction = () => {
   const initialref = useRef("");
   const desref = useRef("");
   const cateref = useRef("");
   const datref = useRef("");
-  const handleonclick = () => {
-    // this is line of code is amount...
-    console.log("the ammount is", amount);
-    const [amount,setamount] = useState(initialref.current.value)
-    // this is line of code is desctiption...
-    const desription = desref.current.value;
-    console.log(desription);
 
-    // this is the line of code is category
+  const handleOnsubmit = (event) => {
+    event.preventDefault();
+    const totalIncome = initialref.current.value;
+    const description = desref.current.value;
     const categories = cateref.current.value;
-    console.log("this is the categories chosen by you ", categories);
-
-    // this is the line of code is date
     const date = datref.current.value;
-    console.log("the date", date);
-  };
+
+    console.log(`${totalIncome} ${description} ${categories} ${date}`)
+  }
   return (
     <>
-      <form>
+      <form onSubmit={handleOnsubmit}>
         <center>
           <div className="row g-3 ">
             <h1 className="form-title">Add Transaction</h1>
@@ -118,9 +113,8 @@ const Add_Transaction = () => {
                 Cancel
               </button>
               <button
-                type="button"
+                type="submit"
                 className="btn btn-primary transection size1"
-                onClick={() => handleonclick()}
               >
                 Add Transaction
               </button>
