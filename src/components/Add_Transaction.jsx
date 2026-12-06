@@ -3,6 +3,7 @@ import { FinanceContext } from "../context/financecontext";
 
 const Add_Transaction = () => {
   const { amount, setAmount } = useContext(FinanceContext);
+  const { addTransaction } = useContext(FinanceContext);
 
   const initialref = useRef("");
   const desref = useRef("");
@@ -12,7 +13,7 @@ const Add_Transaction = () => {
   const handleOnsubmit = (event) => {
     event.preventDefault();
     const totalIncome = initialref.current.value;
-    const description = desref.current.value;
+    const description = desref.current.value; 
     const categories = cateref.current.value;
     const date = datref.current.value;
 
@@ -21,8 +22,9 @@ const Add_Transaction = () => {
     initialref.current.value = "0.00₹";
     desref.current.value = "Enter description";
     cateref.current.value = "Select categories";
-   datref.current.value = "please select the date ";
+    datref.current.value = "please select the date ";
     console.log(`${totalIncome} ${description} ${categories} ${date}`);
+    addTransaction(totalIncome, description, categories, date);
   };
   return (
     <>
