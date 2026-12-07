@@ -5,30 +5,18 @@ export const FinanceContext = createContext({
 });
 
 export const FinanceProvider = ({ children }) => {
-  const [amount, setAmount] = useState(0);
-
-  const TransactionlistReducer = () => {
-    // newTransaction = "this is the new Transaction"
-  };
-
-  const [initialTransaction, dispatchData] = useReducer(
-    TransactionlistReducer(),
-    [],
-  );
-
-  const addTransaction = (totalIncome, description, categories, date) => {
-    dispatchData({
-      type: "ADD TRANSACTION",
-      id: Date.now(),
-      income: totalIncome,
-      description: description,
-      categories: categories,
-      date: date,
-    });
+  const [transactions, setTransaction] = useState([]);
+  const addTransaction = (Transaction) => {
+    setTransaction((prev) => [...prev, Transaction]);
   };
 
   return (
-    <FinanceContext.Provider value={{ amount, setAmount, addTransaction}}>
+    <FinanceContext.Provider 
+    value={{
+      transactions,
+      addTransaction,
+    }}
+    >
       {children}
     </FinanceContext.Provider>
   );

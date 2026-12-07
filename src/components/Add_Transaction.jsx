@@ -1,9 +1,8 @@
 import { useContext, useRef, useState } from "react";
-// import { FinanceContext } from "../context/financecontext";
-
+import { FinanceContext } from "../context/FinanceContext";
 const Add_Transaction = () => {
   const { amount, setAmount } = useContext(FinanceContext);
-  const { addTransaction } = useContext(FinanceContext);
+  const {addTransaction} = useContext(FinanceContext);
 
   const initialref = useRef("");
   const desref = useRef("");
@@ -24,7 +23,15 @@ const Add_Transaction = () => {
     cateref.current.value = "Select categories";
     datref.current.value = "please select the date ";
     console.log(`${totalIncome} ${description} ${categories} ${date}`);
-    addTransaction(totalIncome, description, categories, date);
+
+    const Transaction = {
+      id: Date.now(),
+      description: description,
+      amount: totalIncome,
+       categories: categories,
+       date: date,
+    };
+    addTransaction(Transaction);
   };
   return (
     <>
