@@ -2,8 +2,8 @@ import { MdCurrencyRupee } from "react-icons/md";
 import { IoIosTrendingUp } from "react-icons/io";
 import { IoTrendingDownSharp } from "react-icons/io5";
 import { MdOutlineSavings } from "react-icons/md";
-import { FinanceContext } from "../context/financecontext";
 import { useContext } from "react";
+import { FinanceContext } from "../context/FinanceContext";
 const FinanceStatus = () => {
 
   const {amount} = useContext(FinanceContext)

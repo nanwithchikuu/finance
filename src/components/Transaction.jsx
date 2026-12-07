@@ -1,16 +1,18 @@
 import { RiDeleteBin6Line } from "react-icons/ri";
-
+import { useContext } from "react";
+import {FinanceContext} from "../context/FinanceContext"
 const Transaction = () => {
+  const {addTransaction} = useContext(FinanceContext)
   return (
     <>
       <div className="container-2 text-style">
         <p>Recent Transaction</p>
         <div className="trans-container ">
           <div className="right-side">
-            <div className="discription">Description</div>
+            <div className="discription">{addTransaction.description}</div>
             <div className="data-and-food">
-              <div className="catogories">food</div>
-              <div className="date">NAV/19/2026</div>
+              <div className="catogories">{addTransaction.categories}</div>
+              <div className="date">{Date}</div>
             </div>
           </div>
           <div className="left-side">
