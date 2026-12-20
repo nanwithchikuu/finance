@@ -1,12 +1,13 @@
-import { MdCurrencyRupee } from "react-icons/md";
+import { MdAmpStories, MdCurrencyRupee } from "react-icons/md";
 import { IoIosTrendingUp } from "react-icons/io";
 import { IoTrendingDownSharp } from "react-icons/io5";
 import { MdOutlineSavings } from "react-icons/md";
 import { useContext } from "react";
 import { FinanceContext } from "../context/FinanceContext";
+import Add_Transaction from "./Add_Transaction";
 const FinanceStatus = () => {
-
-  const {amount} = useContext(FinanceContext)
+  const { amount } = useContext(FinanceContext);
+  const { inputype} = useContext(FinanceContext);
   return (
     <>
       <div className="StatusContainer">
@@ -20,7 +21,8 @@ const FinanceStatus = () => {
             </div>
             <div className="income">
               <MdCurrencyRupee />
-              {amount}
+              0
+              
             </div>
             <div className="history">15000 from last month</div>
           </div>
@@ -34,8 +36,8 @@ const FinanceStatus = () => {
               </div>
             </div>
             <div className="income">
-              <MdCurrencyRupee />
-              {amount}
+              <MdCurrencyRupee /> 
+              {inputype === "Expense" ? 0 : amount}
             </div>
             <div className="history">15000 from last month</div>
           </div>
@@ -45,12 +47,12 @@ const FinanceStatus = () => {
             <div className="firstline">
               <div className="name">Total Expenses</div>
               <div className="symbol">
-               <IoTrendingDownSharp color="red"/>
+                <IoTrendingDownSharp color="red" />
               </div>
             </div>
             <div className="income">
               <MdCurrencyRupee />
-              30000
+             { inputype === "Expense" ? amount : 0}
             </div>
             <div className="history">15000 from last month</div>
           </div>
@@ -60,12 +62,11 @@ const FinanceStatus = () => {
             <div className="firstline">
               <div className="name">Saving Goal</div>
               <div className="symbol">
-              <MdOutlineSavings />
+                <MdOutlineSavings />
               </div>
             </div>
             <div className="income">
               <MdCurrencyRupee />
-              30000
             </div>
             <div className="history">15000 from last month</div>
           </div>

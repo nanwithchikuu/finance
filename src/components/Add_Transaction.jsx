@@ -1,8 +1,9 @@
 import { useContext, useRef, useState } from "react";
-import { FinanceContext } from "../context/FinanceContext";
+import { FinanceContext } from "../context/FinanceContext.jsx";
 const Add_Transaction = () => {
   const { amount, setAmount } = useContext(FinanceContext);
-  const {addTransaction} = useContext(FinanceContext);
+  const { addTransaction } = useContext(FinanceContext);
+  const [inputype, setInputype] = useState("Expense");
 
   const initialref = useRef("");
   const desref = useRef("");
@@ -12,24 +13,25 @@ const Add_Transaction = () => {
   const handleOnsubmit = (event) => {
     event.preventDefault();
     const totalIncome = initialref.current.value;
-    const description = desref.current.value; 
+    const description = desref.current.value;
     const categories = cateref.current.value;
     const date = datref.current.value;
-
     setAmount(Number(totalIncome));
 
     initialref.current.value = "0.00₹";
     desref.current.value = "Enter description";
     cateref.current.value = "Select categories";
     datref.current.value = "please select the date ";
-    console.log(`${totalIncome} ${description} ${categories} ${date}`);
+    console.log(
+      ` ${inputype} ${totalIncome} ${description} ${categories} ${date}`,
+    );
 
     const Transaction = {
       id: Date.now(),
       description: description,
       amount: totalIncome,
-       categories: categories,
-       date: date,
+      categories: categories,
+      date: date,
     };
     addTransaction(Transaction);
   };
@@ -47,8 +49,15 @@ const Add_Transaction = () => {
                 >
                   Type
                 </label>
-                <select className="dropdown-effect size1" id="type">
-                  <option value="Expense">Expense</option>
+                <select
+                  className="dropdown-effect size1"
+                  id="type"
+                  value={inputype}
+                  onChange={(event) => setInputype(event.target.value)}
+                >
+                  <option value="Expense">
+                    Expense
+                  </option>
                   <option value="Income"> Income</option>
                 </select>
               </div>
@@ -99,14 +108,25 @@ const Add_Transaction = () => {
                 id="address"
                 ref={cateref}
               >
-                <option value="Housing">Housing</option>
-                <option value="Food">Food</option>
-                <option value="Transportation">Transportation</option>
-                <option value="Entertainment">Entertainment</option>
-                <option value="Utilites">Utlities</option>
-                <option value="Healthcare">Healthcare</option>
-                <option value="shopping">Shopping</option>
-                <option value="other">other</option>
+                {inputype === "Expense" ? (
+                  <>
+                    <option value="Housing">Housing</option>
+                    <option value="Food">Food</option>
+                    <option value="Transportation">Transportation</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Utilites">Utlities</option>
+                    <option value="Healthcare">Healthcare</option>
+                    <option value="shopping">Shopping</option>
+                    <option value="other">other</option>
+                  </>
+                ) : (
+                  <>
+                    <option value="Salary">Salary</option>
+                    <option value="Freelance">Freelance</option>
+                    <option value="Investments">Investments</option>
+                    <option value="Other Income ">Other Income</option>
+                  </>
+                )}
               </select>
             </div>
 

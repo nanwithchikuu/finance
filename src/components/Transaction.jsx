@@ -28,7 +28,7 @@ const Transaction = () => {
               </div>
 
               <div className="spending">
-                {item.type === "Expense" ? "-" : "+"}₹{item.amount}
+                {item.type === "Expense" ? "+" : "-"}₹{item.amount}
               </div>
             </div>
           </div>

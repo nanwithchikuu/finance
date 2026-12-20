@@ -5,7 +5,9 @@ export const FinanceContext = createContext({
 });
 
 export const FinanceProvider = ({ children }) => {
+  const [amount, setAmount] = useState(0);
   const [transactions, setTransaction] = useState([]);
+  const [inputype, setInputype] = useState("Expense");
   const addTransaction = (Transaction) => {
     setTransaction((prev) => [...prev, Transaction]);
   };
@@ -13,8 +15,12 @@ export const FinanceProvider = ({ children }) => {
   return (
     <FinanceContext.Provider 
     value={{
+      amount,
+      setAmount,
       transactions,
       addTransaction,
+      inputype,
+      setInputype,
     }}
     >
       {children}
