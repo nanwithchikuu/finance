@@ -4,7 +4,6 @@ import { FinanceContext } from "../context/FinanceContext";
 
 const Transaction = () => {
   const { transactions } = useContext(FinanceContext);
-
   return (
     <>
       <div className="container-2 text-style">
@@ -16,8 +15,8 @@ const Transaction = () => {
               <div className="discription">{item.description}</div>
 
               <div className="data-and-food">
-                <div className="catogories">{item.category}</div>
-
+                <div className="catogories">{item.categories}
+                </div>
                 <div className="date">{item.date}</div>
               </div>
             </div>
