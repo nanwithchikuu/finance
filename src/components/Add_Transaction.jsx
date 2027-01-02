@@ -3,7 +3,7 @@ import { FinanceContext } from "../context/FinanceContext.jsx";
 const Add_Transaction = () => {
   const { amount, setAmount } = useContext(FinanceContext);
   const { addTransaction } = useContext(FinanceContext);
-  const [inputype, setInputype] = useState("Expense");
+const { inputype, setInputype} = useContext(FinanceContext)
 
   const initialref = useRef("");
   const desref = useRef("");
@@ -27,6 +27,7 @@ const Add_Transaction = () => {
     );
 
     const Transaction = {
+      type: setInputype,
       id: Date.now(),
       description: description,
       amount: totalIncome,
@@ -52,7 +53,7 @@ const Add_Transaction = () => {
                 <select
                   className="dropdown-effect size1"
                   id="type"
-                  value={inputype}
+                  value={setInputype}
                   onChange={(event) => setInputype(event.target.value)}
                 >
                   <option value="Expense">

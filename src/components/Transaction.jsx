@@ -4,18 +4,19 @@ import { FinanceContext } from "../context/FinanceContext";
 
 const Transaction = () => {
   const { transactions } = useContext(FinanceContext);
+  console.log(transactions)
   return (
     <>
       <div className="container-2 text-style">
         <p>Recent Transaction</p>
 
         {transactions.map((item) => (
-          <div className="trans-container" key={item.id}>
+          <div className="trans-container"key={item.id}>
             <div className="right-side">
               <div className="discription">{item.description}</div>
 
               <div className="data-and-food">
-                <div className="catogories">{item.categories}
+                <div className="catogories">{item.categories}                                          
                 </div>
                 <div className="date">{item.date}</div>
               </div>
@@ -27,7 +28,8 @@ const Transaction = () => {
               </div>
 
               <div className="spending">
-                {item.type === "Expense" ? "+" : "-"}₹{item.amount}
+                {item.type === "Income" ? "+" : "-" 
+                }₹{item.amount}
               </div>
             </div>
           </div>

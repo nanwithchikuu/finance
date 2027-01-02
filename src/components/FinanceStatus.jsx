@@ -37,7 +37,8 @@ const FinanceStatus = () => {
             </div>
             <div className="income">
               <MdCurrencyRupee /> 
-              {inputype === "Expense" ? 0 : amount}
+              
+              {inputype === "Income" ? amount : 0}
             </div>
             <div className="history">15000 from last month</div>
           </div>
