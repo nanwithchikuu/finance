@@ -53,7 +53,7 @@ const { inputype, setInputype} = useContext(FinanceContext)
                 <select
                   className="dropdown-effect size1"
                   id="type"
-                  value={setInputype}
+                  value={inputype}
                   onChange={(event) => setInputype(event.target.value)}
                 >
                   <option value="Expense">
